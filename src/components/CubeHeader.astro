@@ -1,0 +1,37 @@
+---
+const { tag, title, text } = Astro.props;
+---
+
+<header class="relative min-h-[55vh] flex items-center overflow-hidden py-16 pr-6 pl-[32%]">
+    <svg class="cubes absolute left-0 top-0 h-full w-[28%]" aria-hidden="true">
+        <defs>
+            <linearGradient id="cube-face" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#08321e" />
+                <stop offset="1" stop-color="#12a862" />
+            </linearGradient>
+            <pattern id="cube-pattern" width="104" height="180" patternUnits="userSpaceOnUse">
+                <g id="cube" stroke="#000" stroke-width="7" stroke-linejoin="round">
+                    <path fill="url(#cube-face)" d="M52 0L104 30L52 60L0 30Z" />
+                    <path fill="#06180f" d="M0 30L52 60V120L0 90Z" />
+                    <path fill="url(#cube-face)" d="M104 30L52 60V120L104 90Z" />
+                </g>
+                <use href="#cube" x="-52" y="90" />
+                <use href="#cube" x="52" y="90" />
+                <use href="#cube" y="180" />
+            </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#cube-pattern)" />
+    </svg>
+    <div class="relative">
+        <span class="text-primary text-xs uppercase tracking-widest">{tag}</span>
+        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mt-3 mb-5">{title}</h1>
+        <div class="h-0.5 w-full max-w-md bg-primary mb-5"></div>
+        <p class="text-gray-400 max-w-lg">{text}</p>
+    </div>
+</header>
+
+<style>
+    .cubes {
+        mask-image: linear-gradient(to right, #000 55%, transparent);
+    }
+</style>

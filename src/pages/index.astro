@@ -2,69 +2,63 @@
 import Layout from '../layouts/Layout.astro';
 import { Sparkles, HeartHandshake, HandFist, Boxes } from 'lucide-astro';
 ---
-<Layout title="Tecnologias Devasa">
-	<main class="bg-gray-950 text-white">
-		<header class="flex flex-col items-center justify-center min-h-[560px] text-center relative overflow-hidden">
-			<div id="tsparticles" class="absolute inset-0 z-0"></div>
-			<span class="z-10 relative text-blue-500 font-semibold tracking-wider uppercase text-sm bg-blue-950/50 px-3 py-1 rounded-full border border-blue-900/50 mb-6">Soluciones Tecnológicas</span>
-			<h1 class="text-5xl md:text-6xl font-extrabold mb-6 z-10 relative leading-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-gray-200 to-gray-400">Tecnología al alcance <br class="hidden md:block"/> de tus manos</h1>
-			<p class="text-lg text-gray-400 max-w-xl mb-10 z-10 relative">Ayudamos a emprendedores y pymes a dar el salto digital. Desde la asesoría hasta la solución, estamos contigo en cada paso.</p>
-			<div class="flex gap-4 z-10">
-				<a href="/servicios" class="bg-blue-600 text-white px-6 py-3 rounded-xl hover:bg-blue-500 transition-colors font-medium">Conoce nuestros servicios</a>
-				<a href="/contacto" class="border border-white text-white px-6 py-3 rounded-xl hover:bg-white hover:text-black transition-colors font-medium">Contáctanos</a>
+<Layout title="Tecnologias Devasa" floatingNav>
+	<main class="bg-black text-white">
+		<header id="hero-stage" class="relative h-[250vh] -mb-[75vh] motion-reduce:h-screen motion-reduce:mb-0">
+			<div id="hero-screen" class="sticky top-0 h-screen overflow-hidden bg-linear-to-b from-black to-secondary">
+				<div class="hero-glow absolute inset-0 pointer-events-none"></div>
+				<div id="tsparticles" class="absolute inset-0"></div>
+				<div class="relative z-10 flex flex-col items-center px-6 pt-[10vh] text-center">
+					<span class="text-tertiary font-semibold tracking-wider uppercase text-sm bg-black/60 px-3 py-1 rounded-full border border-primary/50 mb-6">Soluciones Tecnológicas</span>
+					<h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight bg-clip-text text-transparent bg-linear-to-r from-white via-white to-tertiary">Tecnología al alcance <br class="hidden md:block"/> de tus manos</h1>
+					<p class="text-lg text-gray-400 max-w-xl mb-8">Ayudamos a emprendedores y pymes a dar el salto digital. Desde la asesoría hasta la solución, estamos contigo en cada paso.</p>
+					<div class="flex flex-wrap justify-center gap-4">
+						<a href="/servicios" class="bg-primary text-black px-6 py-3 rounded-xl hover:bg-white transition-colors font-medium">Conoce nuestros servicios</a>
+						<a href="/contacto" class="border border-white text-white px-6 py-3 rounded-xl hover:bg-white hover:text-black transition-colors font-medium">Contáctanos</a>
+					</div>
+				</div>
+				<svg id="hero-v" class="absolute top-0 inset-x-0 mx-auto z-20 w-[min(86vw,760px)] overflow-visible pointer-events-none motion-reduce:hidden" viewBox="240 455 1455 1020" aria-hidden="true">
+					<path fill="#000" d="M-3000 478H500C590 480 650 515 690 570L958 993L1225 570C1275 495 1340 460 1420 458H5000V6000H-3000Z"/>
+					<path fill="#1DBF73" d="M-3000 478H500C590 480 650 515 690 570L958 993L1225 570C1275 495 1340 460 1420 458H5000V518H1470C1410 520 1365 545 1335 595L958 1200L600 630C570 585 530 567 480 566H-3000Z"/>
+					<path fill="#1DBF73" d="M395 627H480C505 628 520 637 532 655L958 1333L1405 618C1425 590 1445 578 1480 578H5000V632H1585C1540 633 1510 650 1488 682L998 1473H918Z"/>
+				</svg>
 			</div>
 		</header>
-		<section class="overflow-hidden bg-black min-h-[90px] flex items-center py-4">
-			<div class="flex animate-marquee text-xl whitespace-nowrap gap-8 text-white font-bold">
-				<span>Asesorías</span>
-				<span>☼</span>
-				<span>Soluciones</span>
-				<span>☼</span>
-				<span>Tecnología</span>
-				<span>☼</span>
-				<span>Pymes</span>
-				<span>☼</span>
-				<span>Transformación Digital</span>
-				<span>☼</span>
-				<span>CRM</span>
-				<span>☼</span>
+		<section class="relative z-30 min-h-[80vh] pt-24 pb-12 px-4 bg-black text-white text-center">
+			<div class="flex items-center justify-center gap-3 mb-3">
+				<div class="h-px w-8 bg-primary"></div>
+				<span class="text-primary text-xs uppercase tracking-wider">Lo que nos define</span>
+				<div class="h-px w-8 bg-primary"></div>
 			</div>
-		</section>
-		<section class="py-20 bg-gray-950 text-white text-center">
-			<div class="flex items-center justify-center gap-3 mb-4">
-				<div class="h-px w-8 bg-blue-500"></div>
-				<span class="text-blue-500 text-xs uppercase tracking-wider">Lo que nos define</span>
-				<div class="h-px w-8 bg-blue-500"></div>
-			</div>
-			<h2 class="text-3xl md:text-4xl font-bold mb-12">Nuestros Valores</h2>
-			<div class="flex gap-6 justify-center flex-wrap">
-				<div class="value-card bg-black p-8 rounded-2xl max-w-xs hover:bg-emerald-950 transition duration-300 border border-gray-800">
-					<Sparkles class="mx-auto" size={48} />
-					<h3 class="text-xl font-bold mt-4 mb-2">Innovación</h3>
-					<p class="text-gray-400">La transformación digital es parte del siglo XXI, hacer oídos sordos a este avance es rechazar el desarrollo.</p>
+			<h2 class="text-3xl md:text-4xl font-bold mb-8">Nuestros Valores</h2>
+			<div class="value-gallery">
+				<div class="value-card is-active" tabindex="0">
+					<Sparkles class="value-icon" size={56} />
+					<h3>Innovación</h3>
+					<p>La transformación digital es parte del siglo XXI, hacer oídos sordos a este avance es rechazar el desarrollo.</p>
 				</div>
-				<div class="value-card bg-black p-8 rounded-2xl max-w-xs hover:bg-emerald-950 transition duration-300 border border-gray-800">
-					<HeartHandshake class="mx-auto" size={48}/>
-					<h3 class="text-xl font-bold mt-4 mb-2">Empatía</h3>
-					<p class="text-gray-400">Todos debemos tener el mismo acceso a la tecnología por igual, por ende el acercamiento al desarrollo es clave.</p>
+				<div class="value-card" tabindex="0">
+					<HeartHandshake class="value-icon" size={56} />
+					<h3>Empatía</h3>
+					<p>Todos debemos tener el mismo acceso a la tecnología por igual, por ende el acercamiento al desarrollo es clave.</p>
 				</div>
-				<div class="value-card bg-black p-8 rounded-2xl max-w-xs hover:bg-emerald-950 transition duration-300 border border-gray-800">
-					<HandFist class="mx-auto" size={48}/>
-					<h3 class="text-xl font-bold mt-4 mb-2">Compromiso</h3>
-					<p class="text-gray-400">Cada proyecto es un desafío que asumimos como propio, trabajando con dedicación hasta cumplir los objetivos de nuestros clientes.</p>
+				<div class="value-card" tabindex="0">
+					<HandFist class="value-icon" size={56} />
+					<h3>Compromiso</h3>
+					<p>Cada proyecto es un desafío que asumimos como propio, trabajando con dedicación hasta cumplir los objetivos de nuestros clientes.</p>
 				</div>
-				<div class="value-card bg-black p-8 rounded-2xl max-w-xs hover:bg-emerald-950 transition duration-300 border border-gray-800">
-					<Boxes class="mx-auto" size={48}/>
-					<h3 class="text-xl font-bold mt-4 mb-2">Fórmula CTC</h3>
-					<p class="text-gray-400">La <strong>comunicación</strong> es clave para entender el compromiso y dentro de ello es la <strong>transparencia</strong> con el cliente, la <strong>claridad</strong> de nutrir de conocimientos a nuestros socios es importante.</p>
+				<div class="value-card" tabindex="0">
+					<Boxes class="value-icon" size={56} />
+					<h3>Fórmula CTC</h3>
+					<p>La <strong>comunicación</strong> es clave para entender el compromiso y dentro de ello es la <strong>transparencia</strong> con el cliente, la <strong>claridad</strong> de nutrir de conocimientos a nuestros socios es importante.</p>
 				</div>
 			</div>
 		</section>
-		<section class="bg-black py-20 text-white px-8">
+		<section class="bg-[#06110b] py-20 text-white px-8">
 			<div class="flex items-center justify-center gap-3 mb-4">
-				<div class="h-px w-8 bg-blue-500"></div>
-				<span class="text-blue-500 text-xs uppercase tracking-wider">Lo que hacemos</span>
-				<div class="h-px w-8 bg-blue-500"></div>
+				<div class="h-px w-8 bg-primary"></div>
+				<span class="text-primary text-xs uppercase tracking-wider">Lo que hacemos</span>
+				<div class="h-px w-8 bg-primary"></div>
 			</div>
 			<h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Nuestros Servicios</h2>
 			<div class="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -82,16 +76,16 @@ import { Sparkles, HeartHandshake, HandFist, Boxes } from 'lucide-astro';
 				</div>
 			</div>
 		</section>
-		<section class="overflow-hidden bg-gray-950 min-h-[90px] flex items-center py-4">
+		<section class="overflow-hidden bg-black min-h-[90px] flex items-center py-4">
 			<div class="flex animate-marquee text-xl whitespace-nowrap gap-20 text-white font-bold">
 				<img class="h-12 w-auto" src="/devasanegrosinfondo.PNG">
-				<img class="h-12 w-auto" src="/devasablancosinfondo.PNG">
+				<img class="h-12 w-auto" src="/V.png">
 				<img class="h-12 w-auto" src="/devasanegrosinfondo.PNG">
-				<img class="h-12 w-auto" src="/devasablancosinfondo.PNG">
+				<img class="h-12 w-auto" src="/V.png">
 				<img class="h-12 w-auto" src="/devasanegrosinfondo.PNG">
-				<img class="h-12 w-auto" src="/devasablancosinfondo.PNG">
+				<img class="h-12 w-auto" src="/V.png">
 				<img class="h-12 w-auto" src="/devasanegrosinfondo.PNG">
-				<img class="h-12 w-auto" src="/devasablancosinfondo.PNG">
+				<img class="h-12 w-auto" src="/V.png">
 			</div>
 		</section>
 	</main>
@@ -101,6 +95,40 @@ import { Sparkles, HeartHandshake, HandFist, Boxes } from 'lucide-astro';
 		// DETECTAR DISPOSITIVO SEGUN ANCHO DE PANTALLA
 		const isMobile = window.innerWidth < 768;
 
+		const stage = document.querySelector<HTMLElement>('#hero-stage')!;
+		const screenBox = document.querySelector<HTMLElement>('#hero-screen')!;
+		const heroV = document.querySelector<SVGSVGElement>('#hero-v')!;
+		const siteHeader = document.querySelector<HTMLElement>('#site-header')!;
+		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		let ticking = false;
+
+		const updateParallax = () => {
+			const range = stage.offsetHeight - screenBox.offsetHeight;
+			const scrolled = window.scrollY - stage.offsetTop;
+			const progress = Math.min(Math.max(scrolled / range, 0), 1);
+			const start = screenBox.offsetHeight * 0.72;
+			const end = heroV.getBoundingClientRect().width * -0.4;
+			const position = start + (end - start) * progress;
+			heroV.style.transform = 'translate3d(0, ' + position + 'px, 0)';
+			const hideHeader = progress < 0.85;
+			siteHeader.classList.toggle('-translate-y-full', hideHeader);
+			siteHeader.classList.toggle('invisible', hideHeader);
+			ticking = false;
+		};
+
+		if (!reduceMotion) {
+			window.addEventListener('scroll', () => {
+				if (!ticking) {
+					ticking = true;
+					requestAnimationFrame(updateParallax);
+				}
+			}, { passive: true });
+			window.addEventListener('resize', updateParallax);
+			updateParallax();
+		} else {
+			siteHeader.classList.remove('-translate-y-full', 'invisible');
+		}
+
 		await loadSlim(tsParticles);
 		await tsParticles.load({
 			id: "tsparticles",
@@ -108,7 +136,7 @@ import { Sparkles, HeartHandshake, HandFist, Boxes } from 'lucide-astro';
 				fpsLimit: 60,
 				background: { color: { value: "transparent" } },
 				particles: {
-					number: { value: isMobile ? 150 : 400 },
+					number: { value: isMobile ? 150 : 275 },
 					color: { value: "#1DBF73" },
 					links: {
 						enable: true,
@@ -148,16 +176,13 @@ import { Sparkles, HeartHandshake, HandFist, Boxes } from 'lucide-astro';
 			marquee.innerHTML += marquee.innerHTML;
 		});
 
-		const cards = document.querySelectorAll('.value-card');
+		const cards = document.querySelectorAll<HTMLElement>('.value-card');
 
 		cards.forEach((card) => {
-			card.addEventListener('mousemove', (event) => {
-				const rect = card.getBoundingClientRect();
-				const x = event.clientX - rect.left;
-				const y = event.clientY - rect.top;
-
-				card.style.setProperty('--x', `${x}px`);
-				card.style.setProperty('--y', `${y}px`);
+			['mouseenter', 'click', 'focus'].forEach((type) => {
+				card.addEventListener(type, () => {
+					cards.forEach((other) => other.classList.toggle('is-active', other === card));
+				});
 			});
 		});
 

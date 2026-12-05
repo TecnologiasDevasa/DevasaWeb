@@ -1,36 +1,42 @@
-<nav class="bg-black px-8 py-4 flex justify-between items-center relative z-50">
-    <a href="/"><img class="h-12 w-auto" src="/devasanegrosinfondo.PNG"></a>
-    
-    <!-- MENU VISIBLE SOLO EN DESKTOP -->
-    <ul class="hidden md:flex mx-auto text-white list-none gap-8">
-        <li><a class="hover:text-blue-400" href="/">Inicio</a></li>
-        <li><a class="hover:text-blue-400" href="/nosotros">Nosotros</a></li>
-        <li><a class="hover:text-blue-400" href="/servicios">Servicios</a></li>
-        <li><a class="hover:text-blue-400" href="/contacto">Contacto</a></li>
-    </ul>
+---
+const { floating = false } = Astro.props;
 
-    <!-- BOTON HAMBURGUESA VISIBLE SOLO EN MOVIL -->
-    <button id="hamburger" class="md:hidden flex flex-col gap-1.5" aria-label="Abrir menu">
-        <span class="w-6 h-0.5 bg-white block"></span>
-        <span class="w-6 h-0.5 bg-white block"></span>
-        <span class="w-6 h-0.5 bg-white block"></span>
-    </button>
-</nav>
+const links = [
+    { href: '/', label: 'Inicio' },
+    { href: '/nosotros', label: 'Nosotros' },
+    { href: '/servicios', label: 'Servicios' },
+    { href: '/contacto', label: 'Contacto' },
+];
+---
+<div id="site-header" class:list={[floating && "fixed top-0 inset-x-0 z-50 transition-all duration-500 -translate-y-full invisible"]}>
+    <nav class="bg-black px-8 py-4 flex justify-between items-center relative z-50">
+        <a href="/"><img class="h-12 w-auto" src="/devasanegrosinfondo.PNG" alt="Devasa, ir al inicio"></a>
 
-<!-- MENU DESPLEGABLE MOVIL -->
-<div id="mobile-menu" class="hidden bg-black border-t border-gray-800 px-8 py-6 relative z-50">
-    <ul class="text-white flex flex-col gap-5 list-none">
-        <li><a class="hover:text-blue-400 block" href="/">Inicio</a></li>
-        <li><a class="hover:text-blue-400 block" href="/nosotros">Nosotros</a></li>
-        <li><a class="hover:text-blue-400 block" href="/servicios">Servicios</a></li>
-        <li><a class="hover:text-blue-400 block" href="/contacto">Contacto</a></li>
-    </ul>
+        <!-- MENU VISIBLE SOLO EN DESKTOP -->
+        <ul class="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-white list-none gap-8">
+            {links.map((link) => <li><a class="hover:text-primary" href={link.href}>{link.label}</a></li>)}
+        </ul>
+
+        <!-- BOTON HAMBURGUESA VISIBLE SOLO EN MOVIL -->
+        <button id="hamburger" class="md:hidden flex flex-col gap-1.5" aria-label="Abrir menu">
+            <span class="w-6 h-0.5 bg-white block"></span>
+            <span class="w-6 h-0.5 bg-white block"></span>
+            <span class="w-6 h-0.5 bg-white block"></span>
+        </button>
+    </nav>
+
+    <!-- MENU DESPLEGABLE MOVIL -->
+    <div id="mobile-menu" class="hidden bg-black border-t border-secondary px-8 py-6 relative z-50">
+        <ul class="text-white flex flex-col gap-5 list-none">
+            {links.map((link) => <li><a class="hover:text-primary block" href={link.href}>{link.label}</a></li>)}
+        </ul>
+    </div>
 </div>
 
 <script>
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobile-menu');
-    hamburger.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
+    hamburger?.addEventListener('click', () => {
+        mobileMenu?.classList.toggle('hidden');
     });
 </script>
